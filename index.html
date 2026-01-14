@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DualPay – Ресто</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #f4f1fb;
+  overflow: hidden;
+}
+h1, h2 {
+  font-family: 'Comfortaa', cursive;
+}
+.glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+.float {
+  animation: float 18s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translate(0,0) rotate(0deg) scale(1); }
+  50% { transform: translate(20px,-30px) rotate(6deg) scale(1.05); }
+  100% { transform: translate(0,0) rotate(0deg) scale(1); }
+}
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body class="relative h-screen flex items-center justify-center">
+
+<!-- Dynamic Background -->
+<div class="absolute inset-0 grid grid-cols-6 grid-rows-10 text-[#0b4aa6] text-4xl opacity-[0.06] pointer-events-none">
+  <script>
+    for(let i=0;i<60;i++){
+      document.write(`<div class="flex items-center justify-center float">${i%2===0?'€':'лв'}</div>`);
+    }
+  </script>
+</div>
+
+<!-- App Container -->
+<div class="glass relative z-10 w-[95%] max-w-md rounded-3xl p-5 flex flex-col gap-4">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3">
+    <div class="w-12 h-12 rounded-2xl bg-[#0b4aa6] text-white flex items-center justify-center font-bold text-xl">
+      € ⇄ лв
+    </div>
+    <h1 class="text-xl font-semibold text-[#0b4aa6]">DualPay</h1>
+  </div>
+
+  <!-- Amount -->
+  <div>
+    <label class="text-sm">Сума за плащане</label>
+    <div class="flex gap-2">
+      <input id="amount" type="number" class="w-full rounded-xl p-3 bg-[#eef0ff]" placeholder="0.00">
+      <select id="currency" class="rounded-xl p-3 bg-[#eef0ff]">
+        <option value="BGN">лв</option>
+        <option value="EUR">€</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Paid -->
+  <div>
+    <label class="text-sm">Платено</label>
+    <div class="flex gap-2">
+      <input id="paidBGN" type="number" class="w-1/2 rounded-xl p-3" placeholder="лв">
+      <input id="paidEUR" type="number" class="w-1/2 rounded-xl p-3" placeholder="€">
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div id="error" class="hidden bg-red-100 text-red-700 p-3 rounded-xl text-sm">
+    Недостатъчна сума
+  </div>
+
+  <!-- Change -->
+  <div id="result" class="hidden fade-in">
+    <div class="flex gap-2 mb-2">
+      <button onclick="setResultCurrency('BGN')" class="flex-1 bg-[#0b4aa6] text-white p-2 rounded-xl">лв</button>
+      <button onclick="setResultCurrency('EUR')" class="flex-1 bg-[#0b4aa6] text-white p-2 rounded-xl">€</button>
+    </div>
+    <div class="bg-[#eef0ff] p-4 rounded
